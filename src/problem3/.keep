@@ -1,0 +1,10 @@
+- line 19: shouldn't use any type
+           getPriority will be recreate on every render
+- line 38, 46, 47: Property 'blockchain' does not exist on type 'WalletBalance'.
+- line 39: lhsPriority doesn't define
+- line 48 -> 52: code too complicated, should just like this:
+    return leftPriority - rightPriority;
+- line 36: sortedBalances recaculated when prices change, but prices is not referenced anywhere. This causes unnecessary recomputation whenever prices change.
+- line 56 -> 61: formattedBalances computed but never used
+- line 68: use index as key
+- line 71: balance.formatted will be undefined because the rows in sortedBalances have type WalletBalance, which does not include formatted.
